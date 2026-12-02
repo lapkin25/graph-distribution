@@ -30,15 +30,18 @@ G.add_edges_from([(1, 2), (1, 3), (2, 3), (3, 4), (3, 5), (4, 5)])
 #G.add_edges_from([(1, 2), (2, 3), (2, 4), (4, 5), (3, 5),
 #                  (5, 6), (6, 7), (7, 8), (8, 9), (1, 9), (4, 8)])
 
-#G = nx.karate_club_graph()
+G = nx.karate_club_graph()
 # https://networkx.org/documentation/stable/auto_examples/algorithms/plot_girvan_newman.html
 
 
+"""
 from analyze_graph import load_graph
 G, _ = load_graph("dolphins.gml")
 #G, _ = load_graph("Krackhardt-High-Tech_multiplex.edges")
 #G, _ = load_graph("Cohen/small_final/cohen_frazzini_mini.edges")
 print(G.nodes())
+print(len(G.nodes), len(G.edges))
+"""
 
 
 #G = nx.florentine_families_graph()
@@ -160,7 +163,8 @@ G.add_edges_from([('a', 'd'), ('b', 'd'), ('b', 'e'), ('c', 'e'), ('d', 'e'), ('
 
 #G = nx.grid_graph(dim=(20, 20))
 
-source = 'Beak' #'Medici'  # 'a'
+#source = 'Beak' #'Medici'  # 'a'
+source = 1
 
 
 
@@ -798,6 +802,7 @@ print("avg_rhs = ", avg_rhs)
 nx.set_node_attributes(G, avg_rhs, "avg_rhs")
 # --- 2. Нормализация вокруг нуля ---
 avg_rhs_min = min(avg_rhs.values())
+#avg_rhs_min = -1.0
 avg_rhs_max = max(avg_rhs.values())
 # TwoSlopeNorm делает так, чтобы 0 был ровно серединой палитры
 norm = TwoSlopeNorm(vmin=avg_rhs_min, vcenter=0.0, vmax=avg_rhs_max)
@@ -833,7 +838,7 @@ cbar = fig.colorbar(sm, ax=ax, shrink=0.8, pad=0.02)
 #ax.set_title(f"Источник - {source}")
 ax.axis("off")
 plt.tight_layout()
-plt.savefig("avg1_no.png")
+plt.savefig("avg1_no.png", dpi=300)
 plt.show()
 
 
@@ -843,28 +848,28 @@ plt.show()
 fig, ax = plt.subplots(figsize=(9, 7))
 
 #plt.title('Базовая диаграмма рассеяния')
-plt.xlabel(r'$D_v$')
+plt.xlabel(r'$D_v$', fontsize=16)
 colors = [cmap(norm(mean_rhs[i])) for i in range(len(G.nodes))]
 plt.scatter(mean_variances, mean_price, c=colors, s=100)
 #plt.xlabel('f_v')
 #plt.ylabel('f_v')
-plt.ylabel(r'$p_v$')
+plt.ylabel(r'$p_v$', fontsize=16)
 for x_coord, y_coord, label in zip(mean_variances, mean_price, map(str, range(1, len(G.nodes) + 1))):
     plt.text(x_coord, y_coord, label, fontsize=8)  # Размещаем текст
-plt.savefig("dep2.png")
+plt.savefig("dep2.png", dpi=300)
 plt.show()
 
 
 fig, ax = plt.subplots(figsize=(9, 7))
 
 #plt.title('Базовая диаграмма рассеяния')
-plt.xlabel(r'$D_v$')
+plt.xlabel(r'$D_v$', fontsize=16)
 #colors = [cmap(norm(mean_rhs[i])) for i in range(len(G.nodes))]
 plt.scatter(mean_variances, mean_rhs, s=100)
 #plt.xlabel('f_v')
 #plt.ylabel('f_v')
-plt.ylabel(r'$f_v$')
+plt.ylabel(r'$f_v$', fontsize=16)
 for x_coord, y_coord, label in zip(mean_variances, mean_rhs, map(str, range(1, len(G.nodes) + 1))):
     plt.text(x_coord, y_coord, label, fontsize=8)  # Размещаем текст
-plt.savefig("dep3.png")
+plt.savefig("dep3.png", dpi=300)
 plt.show()
